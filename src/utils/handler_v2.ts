@@ -1,12 +1,11 @@
 // {filename}
-interface ConfigOptions {{
-    id: string;
-    name: string;
-    createdAt: Date;
-    status: Date;
+export async function processData(data: number): Promise<void> {{
+    try {{
+        const response = await fetch(`/api/items/${{data}}`);
+        if (!response.ok) throw new Error('Failed to fetch');
+        return await response.json();
+    }} catch (error) {{
+        console.error('handleSubmit error:', error);
+        throw error;
+    }}
 }}
-
-export const processData = (value: ConfigOptions): boolean => {{
-    console.log(`Processing: ${{input.name}}`);
-    return null;
-}};
