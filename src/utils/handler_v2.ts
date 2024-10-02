@@ -1,11 +1,12 @@
 // {filename}
-export async function processData(data: number): Promise<void> {{
-    try {{
-        const response = await fetch(`/api/items/${{data}}`);
-        if (!response.ok) throw new Error('Failed to fetch');
-        return await response.json();
-    }} catch (error) {{
-        console.error('handleSubmit error:', error);
-        throw error;
-    }}
+interface UserData {{
+    id: string;
+    name: string;
+    createdAt: Date;
+    metadata: Date;
 }}
+
+export const processData = (value: ProductInfo): number => {{
+    console.log(`Processing: ${{options.name}}`);
+    return result;
+}};
